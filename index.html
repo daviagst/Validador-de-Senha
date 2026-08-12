@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validador de senha</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <div class="box">
+            <h1>Login</h1>
+            <form>
+                <input required="" type="password" name="senha" id="senha" placeholder="Senha">
+                <br>
+                <input required="" type="password" name="senhaConfirm" id="senhaConfirm" placeholder="Confirmar Senha">
+                <br>
+                <button type="submit" onclick="return validarSenha()">Enviar</button>
+            </form>
+            <!--<h2>Não tem conta? <a href="">Criar conta agora!</a></h2>-->
+        </div>
+    </div>
+    
+    <script>
+        let senha = document.getElementById("senha") //Pegar o elemento com o id: senha
+        let senhaConfirm = document.getElementById("senhaConfirm") //Pegar o elemento com o id: senhaConfirm
+        const validarSenha = () => {
+            if(senha.value !== senhaConfirm.value){ // (.value) pega o valor da elemento. E comparamos se a senha digitada inicial é estritamente diferente da senha confirmada pelo o usuário
+                senhaConfirm.setCustomValidity("Senhas diferentes") //Nessa linha estamos dizendo que o campo de "confirmar senha" é inválido, motivo: "Senhas diferentes"
+                senhaConfirm.reportValidity()//Mostra a mensagem de validação nativa do navegador. Ou seja, vai mostrar ao usuário que esse campo é inválido
+                return false //Enquanto a senha estiver errada, o botão de enviar não funcionará. A validação não funcionou
+            }else{
+                senhaConfirm.setCustomValidity("")//Se a senhas são iguais, não existe mais mensagem de erro, por isso coloquei uma string vazia, portanto o campo volta ser válido
+                return true // A validação funcionou, o botão volta a funcionar normalmente
+            }
+        }
+        senhaConfirm.addEventListener('input', validarSenha) // Quando o usuário começar a digitar, execute a função "validarSenha()"
+
+    </script>
+</body>
+</html>
